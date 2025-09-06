@@ -38,12 +38,11 @@ export function FloatingWhatsApp() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            
+
             <p className="text-gray-300 text-sm mb-6 leading-relaxed">
-              קבל תשובות מהירות לשאלות שלך על פתרונות IoT שלנו. 
-              הצוות שלנו זמין 24/7 לעזור לך.
+              קבל תשובות מהירות לשאלות שלך על פתרונות IoT שלנו. הצוות שלנו זמין 24/7 לעזור לך.
             </p>
-            
+
             <div className="space-y-3 mb-6">
               <div className="flex items-center gap-3 text-sm text-gray-300">
                 <div className="w-2 h-2 bg-neon-green rounded-full"></div>
@@ -58,7 +57,7 @@ export function FloatingWhatsApp() {
                 <span>הדגמה חיה של המערכת</span>
               </div>
             </div>
-            
+
             <motion.button
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
@@ -79,10 +78,7 @@ export function FloatingWhatsApp() {
         onClick={toggleExpanded}
         className="w-16 h-16 bg-neon-green rounded-full shadow-2xl border-2 border-white/20 hover:border-neon-green/50 transition-all duration-300 flex items-center justify-center group"
       >
-        <motion.div
-          animate={{ rotate: isExpanded ? 45 : 0 }}
-          transition={{ duration: 0.3 }}
-        >
+        <motion.div animate={{ rotate: isExpanded ? 45 : 0 }} transition={{ duration: 0.3 }}>
           {isExpanded ? (
             <X className="w-8 h-8 text-cyber-dark" />
           ) : (
@@ -100,10 +96,12 @@ export function FloatingWhatsApp() {
         transition={{
           duration: 2,
           repeat: Infinity,
-          ease: "easeInOut",
+          ease: 'easeInOut',
         }}
         className="absolute inset-0 w-16 h-16 bg-neon-green rounded-full -z-10"
       />
     </div>
   )
 }
+
+

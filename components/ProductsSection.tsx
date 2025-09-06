@@ -28,14 +28,14 @@ export default function ProductsSection() {
         'עמידות IP67 למים ואבק',
         'חיי סוללה של עד 5 שנים',
         'התקנה מהירה ללא כבלים',
-        'תמיכה ב-LoRaWAN ו-NB-IoT'
+        'תמיכה ב-LoRaWAN ו-NB-IoT',
       ],
       specs: {
         'טווח מדידה': '-40°C עד +85°C',
-        'דיוק': '±0.1°C',
-        'עמידות': 'IP67',
+        דיוק: '±0.1°C',
+        עמידות: 'IP67',
         'חיי סוללה': '5 שנים',
-        'תקשורת': 'LoRaWAN, NB-IoT'
+        תקשורת: 'LoRaWAN, NB-IoT',
       },
       color: 'text-neon-green',
       bgColor: 'bg-neon-green/20',
@@ -43,21 +43,21 @@ export default function ProductsSection() {
     },
     {
       icon: Cpu,
-      title: 'שערי IoT חכמים',
+      title: 'נתבי IoT חכמים',
       description: 'יחידות עיבוד מתקדמות עם חיבוריות מרובה ועיבוד מקומי',
       features: [
         'עיבוד מקומי עם AI מובנה',
         'חיבוריות WiFi 6 ו-Bluetooth 5.0',
         'גיבוי סוללה עם פאנל סולארי',
         'אבטחה מתקדמת עם הצפנה מקצה לקצה',
-        'תמיכה ב-100+ חיישנים במקביל'
+        'תמיכה ב-100+ חיישנים במקביל',
       ],
       specs: {
-        'עיבוד': 'ARM Cortex-A72 Quad-core',
-        'זיכרון': '8GB RAM, 64GB Storage',
-        'חיבוריות': 'WiFi 6, Bluetooth 5.0, 4G LTE',
-        'כוח': '12V DC + סולארי',
-        'חיישנים': '100+ במקביל'
+        עיבוד: 'ARM Cortex-A72 Quad-core',
+        זיכרון: '8GB RAM, 64GB Storage',
+        חיבוריות: 'WiFi 6, Bluetooth 5.0, 4G LTE',
+        כוח: '12V DC + סולארי',
+        חיישנים: '100+ במקביל',
       },
       color: 'text-neon-blue',
       bgColor: 'bg-neon-blue/20',
@@ -72,14 +72,14 @@ export default function ProductsSection() {
         'לוח מחוונים אינטראקטיבי',
         'דוחות מותאמים אישית',
         'תמיכה ב-Android ו-iOS',
-        'ממשק משתמש מתקדם'
+        'ממשק משתמש מתקדם',
       ],
       specs: {
-        'פלטפורמות': 'iOS 13+, Android 8+',
-        'התראות': 'Push, SMS, Email',
-        'שפות': 'עברית, אנגלית, ערבית',
-        'עדכונים': 'אוטומטי',
-        'גודל': '50MB'
+        פלטפורמות: 'iOS 13+, Android 8+',
+        התראות: 'Push, SMS, Email',
+        שפות: 'עברית, אנגלית, ערבית',
+        עדכונים: 'אוטומטי',
+        גודל: '50MB',
       },
       color: 'text-neon-purple',
       bgColor: 'bg-neon-purple/20',
@@ -93,15 +93,14 @@ export default function ProductsSection() {
         'ניתוח נתונים בזמן אמת',
         'תחזיות מבוססות AI',
         'דוחות מותאמים אישית',
-        'ייצוא ל-Excel, PDF, CSV',
-        'API לשלבות חיצוניות'
+        'ייצוא ל-Excel, PDF, CSV'
       ],
       specs: {
-        'עיבוד': 'Real-time Analytics',
-        'AI': 'Machine Learning מובנה',
-        'ייצוא': 'Excel, PDF, CSV, JSON',
-        'API': 'RESTful API',
-        'אבטחה': 'OAuth 2.0, JWT'
+        עיבוד: 'Real-time Analytics',
+        AI: 'Machine Learning מובנה',
+        ייצוא: 'Excel, PDF, CSV, JSON',
+        API: 'RESTful API',
+        אבטחה: 'OAuth 2.0, JWT',
       },
       color: 'text-neon-pink',
       bgColor: 'bg-neon-pink/20',
@@ -110,10 +109,10 @@ export default function ProductsSection() {
   ]
 
   return (
-    <section className="py-20 bg-gradient-to-b from-cyber-light to-cyber-dark relative overflow-hidden">
+<section className="pt-2 pb-6 bg-transparent relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute inset-0 cyber-grid-bg opacity-10" />
-      
+
       <div className="container mx-auto px-6 relative z-10">
         <motion.div
           ref={ref}
@@ -121,7 +120,7 @@ export default function ProductsSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1 }}
-          className="text-center mb-16"
+          className="text-center mb-10"
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-6">
             <span className="neon-text">המוצרים שלנו</span>
@@ -132,7 +131,7 @@ export default function ProductsSection() {
         </motion.div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-8">
           {products.map((product, index) => (
             <motion.div
               key={index}
@@ -145,17 +144,15 @@ export default function ProductsSection() {
               <div className="holographic-card p-8 h-full hover:scale-105 transition-transform duration-500">
                 {/* Product Header */}
                 <div className="flex items-start gap-6 mb-8">
-                  <div className={`w-20 h-20 ${product.bgColor} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                  <div
+                    className={`w-20 h-20 ${product.bgColor} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
+                  >
                     <product.icon className={`w-10 h-10 ${product.color}`} />
                   </div>
-                  
+
                   <div className="flex-1">
-                    <h3 className={`text-2xl font-bold mb-3 ${product.color}`}>
-                      {product.title}
-                    </h3>
-                    <p className="text-gray-300 leading-relaxed">
-                      {product.description}
-                    </p>
+                    <h3 className={`text-2xl font-bold mb-3 ${product.color}`}>{product.title}</h3>
+                    <p className="text-gray-300 leading-relaxed">{product.description}</p>
                   </div>
                 </div>
 
@@ -165,7 +162,9 @@ export default function ProductsSection() {
                   <ul className="space-y-3">
                     {product.features.map((feature, featureIndex) => (
                       <li key={featureIndex} className="flex items-start gap-3 text-gray-300">
-                        <div className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${product.bgColor.replace('/20', '')}`} />
+                        <div
+                          className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${product.bgColor.replace('/20', '')}`}
+                        />
                         <span className="text-sm leading-relaxed">{feature}</span>
                       </li>
                     ))}
@@ -177,7 +176,10 @@ export default function ProductsSection() {
                   <h4 className="text-lg font-semibold text-white mb-4">מפרט טכני:</h4>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {Object.entries(product.specs).map(([key, value], specIndex) => (
-                      <div key={specIndex} className="flex justify-between items-center py-2 border-b border-gray-700/30">
+                      <div
+                        key={specIndex}
+                        className="flex justify-between items-center py-2 border-b border-gray-700/30"
+                      >
                         <span className="text-gray-400 text-sm">{key}:</span>
                         <span className={`text-sm font-medium ${product.color}`}>{value}</span>
                       </div>
@@ -186,7 +188,7 @@ export default function ProductsSection() {
                 </div>
 
                 {/* CTA Button */}
-                <div className="mt-8 text-center">
+                <div className="mt-2 text-center">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -208,10 +210,8 @@ export default function ProductsSection() {
           transition={{ duration: 1, delay: 0.8 }}
           className="text-center"
         >
-          <h3 className="text-3xl font-bold mb-8 text-neon-blue">
-            אינטגרציה מושלמת
-          </h3>
-          
+          <h3 className="text-3xl font-bold mb-8 text-neon-blue">אינטגרציה ללא תלות בתשתית קיימת</h3>
+
           <div className="bg-cyber-light/10 rounded-2xl border border-neon-blue/30 p-8 max-w-4xl mx-auto">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
               {[
@@ -228,16 +228,18 @@ export default function ProductsSection() {
                   transition={{ duration: 0.6, delay: 1 + index * 0.1 }}
                   className="text-center group"
                 >
-                  <div className={`w-16 h-16 bg-cyber-dark/50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 border border-current/30`}>
+                  <div
+                    className={`w-16 h-16 bg-cyber-dark/50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 border border-current/30`}
+                  >
                     <item.icon className={`w-8 h-8 ${item.color}`} />
                   </div>
                   <div className={`text-sm font-medium ${item.color}`}>{item.label}</div>
                 </motion.div>
               ))}
             </div>
-            
+
             <p className="text-gray-300 text-lg leading-relaxed">
-              כל המוצרים שלנו עובדים יחד כמערכת אחת מאוחדת, 
+              כל המוצרים שלנו עובדים יחד כמערכת אחת מאוחדת,
               <br />
               מספקים פתרון מלא לניטור והגנה על המוצרים שלך
             </p>
@@ -247,3 +249,11 @@ export default function ProductsSection() {
     </section>
   )
 }
+
+
+
+
+
+
+
+

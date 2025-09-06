@@ -88,15 +88,13 @@ export default function ContactSection() {
             transition={{ duration: 0.8 }}
             className="max-w-2xl mx-auto"
           >
-            <div className="w-24 h-24 bg-neon-green/20 rounded-full flex items-center justify-center mx-auto mb-8">
+            <div className="w-24 h-24 bg-neon-green/20 rounded-full flex items-center justify-center mx-auto mb-4">
               <CheckCircle className="w-12 h-12 text-neon-green" />
             </div>
 
-            <h2 className="text-4xl md:text-6xl font-bold mb-6 text-neון-green">
-              תודה לך!
-            </h2>
+            <h2 className="text-4xl md:text-6xl font-bold mb-6 text-neון-green">תודה לך!</h2>
 
-            <p className="text-xl md:text-2xl text-gray-300 mb-8 leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-300 mb-4 leading-relaxed">
               ההודעה שלך נשלחה בהצלחה. נציג שלנו יצור איתך קשר תוך 24 שעות.
             </p>
 
@@ -126,7 +124,7 @@ export default function ContactSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1 }}
-          className="text-center mb-16"
+          className="text-center mb-4"
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-6">
             <span className="neon-text">צור קשר</span>
@@ -144,7 +142,7 @@ export default function ContactSection() {
             variants={{ visible: { opacity: 1, x: 0 } }}
             transition={{ duration: 1, delay: 0.3 }}
           >
-            <h3 className="text-3xl font-bold mb-8 text-neon-blue">שלח לנו הודעה</h3>
+            <h3 className="text-3xl font-bold mb-4 text-neon-blue">שלח לנו הודעה</h3>
 
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -277,7 +275,7 @@ export default function ContactSection() {
             className="space-y-8"
           >
             <div>
-              <h3 className="text-3xl font-bold mb-8 text-neon-purple">פרטי קשר</h3>
+              <h3 className="text-3xl font-bold mb-4 text-neon-purple">פרטי קשר</h3>
 
               <div className="space-y-6">
                 {contactInfo.map((info, index) => (
@@ -290,13 +288,17 @@ export default function ContactSection() {
                     transition={{ duration: 0.6, delay: 0.8 + index * 0.1 }}
                     className="flex items-center gap-4 p-4 rounded-xl bg-cyבר-light/10 border border-current/20 hover:border-current/40 transition-all duration-300 group"
                   >
-                    <div className={`w-12 h-12 ${info.bgColor} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}>
+                    <div
+                      className={`w-12 h-12 ${info.bgColor} rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
+                    >
                       <info.icon className={`w-6 h-6 ${info.color}`} />
                     </div>
 
                     <div>
                       <div className="text-white font-medium mb-1">{info.title}</div>
-                      <div className={`${info.color} group-hover:text-white transition-colors duration-300`}>
+                      <div
+                        className={`${info.color} group-hover:text-white transition-colors duration-300`}
+                      >
                         {info.value}
                       </div>
                     </div>
@@ -330,7 +332,7 @@ export default function ContactSection() {
                 </div>
               </div>
 
-              <div className="mt-4 p-3 bg-neon-yellow/10 rounded-lg border border-neon-yellow/30">
+              <div className="mt-2 p-3 bg-neon-yellow/10 rounded-lg border border-neon-yellow/30">
                 <p className="text-sm text-neon-yellow">
                   <strong>תמיכה טכנית 24/7</strong> זמינה לכל הלקוחות שלנו
                 </p>
@@ -342,3 +344,5 @@ export default function ContactSection() {
     </section>
   )
 }
+
+

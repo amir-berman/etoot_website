@@ -153,3 +153,7 @@ html::-webkit-scrollbar-thumb:hover {
     text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
   }
 }
+ 
+/* === RTL text rendering fix for animated text === */
+[dir="rtl"] { direction: rtl; unicode-bidi: plaintext; }
+[dir="rtl"] * { text-align: right; }

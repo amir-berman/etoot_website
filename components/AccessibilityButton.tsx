@@ -26,10 +26,10 @@ export function AccessibilityButton() {
   const changeFontSize = (size: string) => {
     setFontSize(size)
     const root = document.documentElement
-    
+
     // Remove existing font size classes
     root.classList.remove('text-small', 'text-normal', 'text-large', 'text-xl')
-    
+
     // Add new font size class
     switch (size) {
       case 'small':
@@ -104,7 +104,7 @@ export function AccessibilityButton() {
                 <X className="w-5 h-5" />
               </button>
             </div>
-            
+
             {/* High Contrast Toggle */}
             <div className="mb-6">
               <div className="flex items-center justify-between mb-3">
@@ -214,10 +214,7 @@ export function AccessibilityButton() {
         className="w-14 h-14 bg-cyber-dark/80 backdrop-blur-md rounded-full shadow-2xl border-2 border-neon-blue/30 hover:border-neon-blue/50 transition-all duration-300 flex items-center justify-center group"
         aria-label="הגדרות נגישות"
       >
-        <motion.div
-          animate={{ rotate: isExpanded ? 180 : 0 }}
-          transition={{ duration: 0.3 }}
-        >
+        <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.3 }}>
           <Settings className="w-6 h-6 text-neon-blue group-hover:text-white transition-colors duration-300" />
         </motion.div>
       </motion.button>
@@ -231,7 +228,7 @@ export function AccessibilityButton() {
         transition={{
           duration: 3,
           repeat: Infinity,
-          ease: "easeInOut",
+          ease: 'easeInOut',
         }}
         className="absolute inset-0 w-14 h-14 bg-neon-blue rounded-full -z-10"
       />

@@ -1,162 +1,139 @@
 'use client'
 
-import { motion } from 'framer-motion'
+import { motion, useAnimation } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { Wifi, Cloud, Smartphone, User, Shield, Zap } from 'lucide-react'
+import { useEffect } from 'react'
+import Image from 'next/image'
+import EcosystemBridge from '@/components/EcosystemBridge'
+import { Activity, Plug, BellRing, Smartphone } from 'lucide-react'
 
 export default function AboutSection() {
-  const [ref, inView] = useInView({
-    triggerOnce: true,
-    threshold: 0.1,
-  })
-
-  const ecosystemSteps = [
-    {
-      icon: Wifi,
-      title: 'חיישנים חכמים',
-      description: 'חיישני טמפרטורה מתקדמים עם דיוק גבוה',
-      color: 'text-neon-green',
-      bgColor: 'bg-neon-green/20',
-    },
-    {
-      icon: Cloud,
-      title: 'שער IoT',
-      description: 'העברת נתונים מאובטחת לענן',
-      color: 'text-neon-blue',
-      bgColor: 'bg-neon-blue/20',
-    },
-    {
-      icon: Cloud,
-      title: 'ענן מאובטח',
-      description: 'עיבוד וניתוח נתונים בזמן אמת',
-      color: 'text-neon-purple',
-      bgColor: 'bg-neon-purple/20',
-    },
-    {
-      icon: Smartphone,
-      title: 'אפליקציה',
-      description: 'התראות מיידיות ודוחות מפורטים',
-      color: 'text-neon-pink',
-      bgColor: 'bg-neon-pink/20',
-    },
-    {
-      icon: User,
-      title: 'לקוח',
-      description: 'שליטה מלאה וניטור מתמשך',
-      color: 'text-neon-yellow',
-      bgColor: 'bg-neon-yellow/20',
-    },
-  ]
+  const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
+  const controls = useAnimation()
+  useEffect(() => { if (inView) controls.start('visible') }, [inView, controls])
 
   return (
-    <section className="py-20 bg-gradient-to-b from-cyber-dark to-cyber-light relative overflow-hidden">
-      {/* Background Elements */}
+    <section
+      id="about"
+      className="relative bg-gradient-to-b from-cyber-dark to-cyber-light overflow-hidden pt-2 pb-6 pt-2 md:pt-2 mt-0 md:mt-0"
+    >
       <div className="absolute inset-0 cyber-grid-bg opacity-10" />
-      
-      <div className="container mx-auto px-6 relative z-10">
-        <motion.div
-          ref={ref}
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="neon-text">אודות Etoot</span>
-          </h2>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
-            המשימה שלנו היא למנוע אובדן מוצרים באמצעות ניטור IoT מתקדם והתראות בזמן אמת.
-            <br />
-            אנו מאמינים שבעתיד כל מוצר יהיה מחובר ומוגן.
-          </p>
-        </motion.div>
 
-        {/* IoT Ecosystem Infographic */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.8 }}
-          animate={inView ? { opacity: 1, scale: 1 } : {}}
-          transition={{ duration: 1, delay: 0.3 }}
-          className="mb-16"
+      <div className="container mx-auto px-6 relative z-10">
+        <EcosystemBridge />
+        {/* Title above the two columns */}
+        <motion.h2
+          ref={ref}
+          initial={{ opacity: 0, y: 20 }}
+          animate={controls}
+          variants={{ visible: { opacity: 1, y: 0 } }}
+          transition={{ duration: 0.6 }}
+          className="text-center text-3xl md:text-5xl font-bold mb-6"
+          dir="rtl"
         >
-          <h3 className="text-3xl md:text-4xl font-bold text-center mb-12 text-neon-blue">
-            איך זה עובד?
-          </h3>
-          
-          <div className="relative">
-            {/* Connection Lines */}
-            <div className="hidden lg:block absolute top-1/2 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-blue to-transparent" />
-            
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-4">
-              {ecosystemSteps.map((step, index) => (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 30 }}
-                  animate={inView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.6, delay: 0.1 * index }}
-                  className="relative group"
+          <span className="bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent">
+            מתקדמים לאיתות
+          </span>
+        </motion.h2>
+
+        {/* Keep grid LTR so first column is left; control RTL per card */}
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start" dir="ltr">
+          {/* LEFT: Logo + text card — centered and slightly raised */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={controls}
+            variants={{ visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.8 }}
+            className="lg:-mt-4"
+          >
+            <div
+              className="holographic-card rounded-2xl border border-neon-blue/30 bg-cyber-light/10 px-6 py-8 text-center max-w-xl mx-auto"
+              dir="rtl"
+            >
+              <h3 className="sr-only">איתות — ניטור טמפרטורה</h3>
+
+              <div className="mb-4 flex justify-center">
+                <Image
+                  src="/logo.png"
+                  alt="איתות — לוגו"
+                  width={260}
+                  height={72}
+                  priority
+                  className="h-auto w-[200px] md:w-[260px] object-contain"
+                />
+              </div>
+
+              <div className="text-[#008AFC] text-[18px] font-semibold mb-6 text-center">
+                ניטור טמפרטורה
+              </div>
+
+              <p className="text-gray-300 text-[14px] leading-relaxed text-center">
+                פתרון ה-IoT שלנו מאפשר לך לנטר בקלות את הטמפרטורה ולשמור על תנאים אופטימליים לעסק שלך.
+                עם הנתב המאובטח שלנו, חיישנים אמינים ואפליקציית ניהול מותאמת, תוכלו להבטיח את
+                הפעילות היום-יומית.
+              </p>
+            </div>
+          </motion.div>
+
+          {/* RIGHT: 4 cubes — fully right-aligned (icon on the right, text right) */}
+          <motion.div
+            initial={{ opacity: 0, y: 40 }}
+            animate={controls}
+            variants={{ visible: { opacity: 1, y: 0 } }}
+            transition={{ duration: 0.8, delay: 0.1 }}
+            dir="rtl"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              {[
+                {
+                  title: 'חיזוי דעיכה בביצועים',
+                  text:
+                    'איתות משתמשת בבינה מלאכותית כדי ללמוד את מערכות הקירור שלכם ותתאים עצמה כדי למנוע התראות שווא בשגרה — טעינת סחורות, מצבי הפשרה ועוד.',
+                  Icon: Activity,
+                },
+                {
+                  title: 'ניטור רשת החשמל',
+                  text:
+                    'המערכת מתחברת לרשת החשמל ומתריעה על ניתוקים בזמן אמת. פתרון אלחוטי לניטור חיישנים מרחוק.',
+                  Icon: Plug,
+                },
+                {
+                  title: 'מערכת התראות חכמה',
+                  text:
+                    'התראות ממוקדות, משלבות פרוטוקול אסקלציה בעל התאמה אישית ואפשרויות הגדרה גמישות.',
+                  Icon: BellRing,
+                },
+                {
+                  title: 'אפליקציה לניהול וגיבוי נתונים',
+                  text:
+                    'ממשק נוח לניהול והגדרת כל חיישן בנפרד, גיבוי מידע והיסטוריית נתונים בכל זמן. מעקב אחר בקר וחיישני טמפרטורה.',
+                  Icon: Smartphone,
+                },
+              ].map(({ title, text, Icon }, i) => (
+                <div
+                  key={i}
+                  className="holographic-card p-6 rounded-2xl border border-neon-blue/30 bg-cyber-light/10 hover:-translate-y-0.5 transition-transform duration-300 text-right"
                 >
-                  {/* Connection Arrow */}
-                  {index < ecosystemSteps.length - 1 && (
-                    <div className="hidden lg:block absolute top-1/2 -right-4 w-8 h-px bg-gradient-to-r from-neon-blue to-transparent transform translate-y-1/2" />
-                  )}
-                  
-                  <div className="text-center">
-                    <div className={`inline-flex items-center justify-center w-20 h-20 rounded-full ${step.bgColor} border-2 border-current ${step.color} mb-4 group-hover:scale-110 transition-transform duration-300`}>
-                      <step.icon className="w-10 h-10" />
+                  <div className="flex items-start gap-3 flex-row-reverse">
+                    <div className="w-10 h-10 rounded-xl bg-[#008AFC]/15 flex items-center justify-center flex-shrink-0">
+                      <Icon className="w-5 h-5 text-[#008AFC]" />
                     </div>
-                    
-                    <h4 className={`text-xl font-bold mb-2 ${step.color}`}>
-                      {step.title}
-                    </h4>
-                    
-                    <p className="text-gray-400 text-sm leading-relaxed">
-                      {step.description}
-                    </p>
+                    <div className="flex-1">
+                      <h4 className="text-[18px] font-bold text-[#008AFC] mb-2">{title}</h4>
+                      <p className="text-[14px] text-gray-300 leading-relaxed">{text}</p>
+                    </div>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </div>
-        </motion.div>
-
-        {/* Key Features */}
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          animate={inView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 1, delay: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-3 gap-8"
-        >
-          <div className="holographic-card p-8 text-center group">
-            <div className="w-16 h-16 bg-neon-green/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-              <Shield className="w-8 h-8 text-neon-green" />
-            </div>
-            <h4 className="text-2xl font-bold mb-4 text-neon-green">אבטחה מתקדמת</h4>
-            <p className="text-gray-300 leading-relaxed">
-              הצפנה מקצה לקצה ופרוטוקולי אבטחה מתקדמים להגנה על הנתונים שלך
-            </p>
-          </div>
-
-          <div className="holographic-card p-8 text-center group">
-            <div className="w-16 h-16 bg-neon-blue/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-              <Zap className="w-8 h-8 text-neon-blue" />
-            </div>
-            <h4 className="text-2xl font-bold mb-4 text-neon-blue">מהירות גבוהה</h4>
-            <p className="text-gray-300 leading-relaxed">
-              התראות בזמן אמת תוך 30 שניות עם טכנולוגיית IoT מתקדמת
-            </p>
-          </div>
-
-          <div className="holographic-card p-8 text-center group">
-            <div className="w-16 h-16 bg-neon-purple/20 rounded-full flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
-              <Wifi className="w-8 h-8 text-neon-purple" />
-            </div>
-            <h4 className="text-2xl font-bold mb-4 text-neon-purple">חיבור רציף</h4>
-            <p className="text-gray-300 leading-relaxed">
-              ניטור 24/7 עם חיבור יציב ומערכת גיבוי חכמה
-            </p>
-          </div>
-        </motion.div>
+          </motion.div>
+        </div>
       </div>
     </section>
   )
 }
+
+
+
+
+

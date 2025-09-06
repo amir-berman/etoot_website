@@ -49,8 +49,7 @@ export default function CustomersSection() {
     {
       name: 'רחל לוי',
       company: 'מנהלת איכות, חברת תרופות',
-      content:
-        'הדיוק של החיישנים והמהירות של ההתראות עזרו לנו לעמוד בתקנים הבינלאומיים.',
+      content: 'הדיוק של החיישנים והמהירות של ההתראות עזרו לנו לעמוד בתקנים הבינלאומיים.',
       rating: 5,
       language: 'he',
     },
@@ -82,9 +81,7 @@ export default function CustomersSection() {
   }
 
   const prevTestimonial = () => {
-    setCurrentTestimonial(
-      (prev) => (prev - 1 + testimonials.length) % testimonials.length
-    )
+    setCurrentTestimonial((prev) => (prev - 1 + testimonials.length) % testimonials.length)
   }
 
   return (
@@ -99,7 +96,7 @@ export default function CustomersSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1 }}
-          className="text-center mb-16"
+          className="text-center mb-4"
         >
           <h2 className="text-4xl md:text-6xl font-bold mb-6">
             <span className="neon-text">הלקוחות שלנו</span>
@@ -115,9 +112,9 @@ export default function CustomersSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1, delay: 0.3 }}
-          className="mb-20"
+          className="mb-4"
         >
-          <h3 className="text-2xl font-bold text-center mb-12 text-neon-blue">
+          <h3 className="text-2xl font-bold text-center mb-4 text-neon-blue">
             חברות שסומכות עלינו
           </h3>
 
@@ -135,9 +132,7 @@ export default function CustomersSection() {
                   <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
                     {client.logo}
                   </div>
-                  <h4 className="text-lg font-bold text-white mb-2">
-                    {client.name}
-                  </h4>
+                  <h4 className="text-lg font-bold text-white mb-2">{client.name}</h4>
                   <p className="text-sm text-neon-blue">{client.industry}</p>
                 </div>
               </motion.div>
@@ -153,7 +148,7 @@ export default function CustomersSection() {
           transition={{ duration: 1, delay: 0.8 }}
           className="max-w-4xl mx-auto"
         >
-          <h3 className="text-2xl font-bold text-center mb-12 text-neon-purple">
+          <h3 className="text-2xl font-bold text-center mb-4 text-neon-purple">
             מה הלקוחות אומרים
           </h3>
 
@@ -171,17 +166,12 @@ export default function CustomersSection() {
               </div>
 
               <div className="flex justify-center gap-1 mb-6">
-                {[...Array(testimonials[currentTestimonial].rating)].map(
-                  (_, index) => (
-                    <Star
-                      key={index}
-                      className="w-6 h-6 fill-neon-yellow text-neon-yellow"
-                    />
-                  )
-                )}
+                {[...Array(testimonials[currentTestimonial].rating)].map((_, index) => (
+                  <Star key={index} className="w-6 h-6 fill-neon-yellow text-neon-yellow" />
+                ))}
               </div>
 
-              <blockquote className="text-xl md:text-2xl text-gray-200 mb-8 leading-relaxed">
+              <blockquote className="text-xl md:text-2xl text-gray-200 mb-4 leading-relaxed">
                 "{testimonials[currentTestimonial].content}"
               </blockquote>
 
@@ -189,9 +179,7 @@ export default function CustomersSection() {
                 <div className="text-lg font-bold text-white mb-1">
                   {testimonials[currentTestimonial].name}
                 </div>
-                <div className="text-neon-blue">
-                  {testimonials[currentTestimonial].company}
-                </div>
+                <div className="text-neon-blue">{testimonials[currentTestimonial].company}</div>
               </div>
             </motion.div>
 
@@ -209,7 +197,7 @@ export default function CustomersSection() {
               <ChevronRight className="w-6 h-6" />
             </button>
 
-            <div className="flex justify-center gap-2 mt-8">
+            <div className="flex justify-center gap-2 mt-2">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
@@ -230,7 +218,7 @@ export default function CustomersSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1, delay: 1.2 }}
-          className="mt-20 grid grid-cols-1 md:grid-cols-4 gap-8"
+          className="mt-2 grid grid-cols-1 md:grid-cols-4 gap-8"
         >
           {[
             { number: '500+', label: 'לקוחות מרוצים', color: 'text-neon-green' },
@@ -257,3 +245,5 @@ export default function CustomersSection() {
     </section>
   )
 }
+
+
