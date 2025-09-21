@@ -19,7 +19,7 @@ export function FloatingWhatsApp() {
   }
 
   return (
-    <div className="fixed bottom-6 left-6 z-50">
+    <div className="fixed bottom-6 left-6 z-50 mx-auto max-w-7xl px-6 lg:px-8">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -27,33 +27,33 @@ export function FloatingWhatsApp() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: 20 }}
             transition={{ duration: 0.3 }}
-            className="absolute bottom-20 left-0 w-80 bg-cyber-dark/95 backdrop-blur-md border border-neon-green/30 rounded-2xl p-6 shadow-2xl"
+            className="absolute bottom-20 left-0 w-80 bg-cyber-dark/95 backdrop-blur-md border border-neon-green/30 rounded-2xl p-6 shadow-2xl mx-auto max-w-7xl px-6 lg:px-8"
           >
-            <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-white">צור קשר ב-WhatsApp</h3>
+            <div className="flex items-center justify-between mb-4 mx-auto max-w-7xl px-6 lg:px-8">
+              <h3 className="text-lg font-bold text-white mx-auto max-w-7xl px-6 lg:px-8">צור קשר ב-WhatsApp</h3>
               <button
                 onClick={toggleExpanded}
-                className="text-gray-400 hover:text-white transition-colors duration-300"
+                className="text-gray-400 hover:text-white transition-colors duration-300 mx-auto max-w-7xl px-6 lg:px-8"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5 mx-auto max-w-7xl px-6 lg:px-8" />
               </button>
             </div>
 
-            <p className="text-gray-300 text-sm mb-6 leading-relaxed">
+            <p className="text-gray-300 text-sm mb-6 leading-relaxed mx-auto max-w-7xl px-6 lg:px-8">
               קבל תשובות מהירות לשאלות שלך על פתרונות IoT שלנו. הצוות שלנו זמין 24/7 לעזור לך.
             </p>
 
-            <div className="space-y-3 mb-6">
-              <div className="flex items-center gap-3 text-sm text-gray-300">
-                <div className="w-2 h-2 bg-neon-green rounded-full"></div>
+            <div className="space-y-3 mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+              <div className="flex items-center gap-3 text-sm text-gray-300 mx-auto max-w-7xl px-6 lg:px-8">
+                <div className="w-2 h-2 bg-neon-green rounded-full mx-auto max-w-7xl px-6 lg:px-8"></div>
                 <span>תמיכה טכנית מיידית</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-gray-300">
-                <div className="w-2 h-2 bg-neon-green rounded-full"></div>
+              <div className="flex items-center gap-3 text-sm text-gray-300 mx-auto max-w-7xl px-6 lg:px-8">
+                <div className="w-2 h-2 bg-neon-green rounded-full mx-auto max-w-7xl px-6 lg:px-8"></div>
                 <span>הצעת מחיר מהירה</span>
               </div>
-              <div className="flex items-center gap-3 text-sm text-gray-300">
-                <div className="w-2 h-2 bg-neon-green rounded-full"></div>
+              <div className="flex items-center gap-3 text-sm text-gray-300 mx-auto max-w-7xl px-6 lg:px-8">
+                <div className="w-2 h-2 bg-neon-green rounded-full mx-auto max-w-7xl px-6 lg:px-8"></div>
                 <span>הדגמה חיה של המערכת</span>
               </div>
             </div>
@@ -62,9 +62,9 @@ export function FloatingWhatsApp() {
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
               onClick={handleWhatsAppClick}
-              className="w-full bg-neon-green text-cyber-dark font-bold py-3 px-6 rounded-xl hover:bg-neon-green/90 transition-colors duration-300 flex items-center justify-center gap-2"
+              className="w-full bg-neon-green text-cyber-dark font-bold py-3 rounded-xl hover:bg-neon-green/90 transition-colors duration-300 flex items-center justify-center gap-2 mx-auto max-w-7xl px-6 lg:px-8"
             >
-              <MessageCircle className="w-5 h-5" />
+              <MessageCircle className="w-5 h-5 mx-auto max-w-7xl px-6 lg:px-8" />
               פתח צ'אט ב-WhatsApp
             </motion.button>
           </motion.div>
@@ -76,13 +76,13 @@ export function FloatingWhatsApp() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={toggleExpanded}
-        className="w-16 h-16 bg-neon-green rounded-full shadow-2xl border-2 border-white/20 hover:border-neon-green/50 transition-all duration-300 flex items-center justify-center group"
+        className="w-16 h-16 bg-neon-green rounded-full shadow-2xl border-2 border-white/20 hover:border-neon-green/50 transition-all duration-300 flex items-center justify-center group mx-auto max-w-7xl px-6 lg:px-8"
       >
         <motion.div animate={{ rotate: isExpanded ? 45 : 0 }} transition={{ duration: 0.3 }}>
           {isExpanded ? (
-            <X className="w-8 h-8 text-cyber-dark" />
+            <X className="w-8 h-8 text-cyber-dark mx-auto max-w-7xl px-6 lg:px-8" />
           ) : (
-            <MessageCircle className="w-8 h-8 text-cyber-dark" />
+            <MessageCircle className="w-8 h-8 text-cyber-dark mx-auto max-w-7xl px-6 lg:px-8" />
           )}
         </motion.div>
       </motion.button>
@@ -98,7 +98,7 @@ export function FloatingWhatsApp() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute inset-0 w-16 h-16 bg-neon-green rounded-full -z-10"
+        className="absolute inset-0 w-16 h-16 bg-neon-green rounded-full -z-10 mx-auto max-w-7xl px-6 lg:px-8"
       />
     </div>
   )

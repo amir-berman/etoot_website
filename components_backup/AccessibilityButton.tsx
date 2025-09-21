@@ -85,7 +85,7 @@ export function AccessibilityButton() {
   ]
 
   return (
-    <div className="fixed top-6 right-6 z-50">
+    <div className="fixed top-6 right-6 z-50 mx-auto max-w-7xl px-6 lg:px-8">
       <AnimatePresence>
         {isExpanded && (
           <motion.div
@@ -93,22 +93,22 @@ export function AccessibilityButton() {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.8, y: -20 }}
             transition={{ duration: 0.3 }}
-            className="absolute bottom-20 right-0 w-80 bg-cyber-dark/95 backdrop-blur-md border border-neon-blue/30 rounded-2xl p-6 shadow-2xl"
+            className="absolute bottom-20 right-0 w-80 bg-cyber-dark/95 backdrop-blur-md border border-neon-blue/30 rounded-2xl p-6 shadow-2xl mx-auto max-w-7xl px-6 lg:px-8"
           >
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="text-xl font-bold text-white">הגדרות נגישות</h3>
+            <div className="flex items-center justify-between mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+              <h3 className="text-xl font-bold text-white mx-auto max-w-7xl px-6 lg:px-8">הגדרות נגישות</h3>
               <button
                 onClick={toggleExpanded}
-                className="text-gray-400 hover:text-white transition-colors duration-300"
+                className="text-gray-400 hover:text-white transition-colors duration-300 mx-auto max-w-7xl px-6 lg:px-8"
               >
-                <X className="w-5 h-5" />
+                <X className="w-5 h-5 mx-auto max-w-7xl px-6 lg:px-8" />
               </button>
             </div>
 
             {/* High Contrast Toggle */}
-            <div className="mb-6">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-white font-medium">ניגודיות גבוהה</span>
+            <div className="mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+              <div className="flex items-center justify-between mb-3 mx-auto max-w-7xl px-6 lg:px-8">
+                <span className="text-white font-medium mx-auto max-w-7xl px-6 lg:px-8">ניגודיות גבוהה</span>
                 <button
                   onClick={toggleContrast}
                   className={`w-12 h-6 rounded-full transition-colors duration-300 ${
@@ -116,21 +116,21 @@ export function AccessibilityButton() {
                   }`}
                 >
                   <motion.div
-                    className="w-5 h-5 bg-white rounded-full shadow-md"
+                    className="w-5 h-5 bg-white rounded-full shadow-md mx-auto max-w-7xl px-6 lg:px-8"
                     animate={{ x: highContrast ? 24 : 2 }}
                     transition={{ duration: 0.3 }}
                   />
                 </button>
               </div>
-              <p className="text-gray-400 text-sm">
+              <p className="text-gray-400 text-sm mx-auto max-w-7xl px-6 lg:px-8">
                 מגדיל את הניגודיות בין טקסט ורקע לשיפור הקריאות
               </p>
             </div>
 
             {/* Font Size Control */}
-            <div className="mb-6">
-              <label className="block text-white font-medium mb-3">גודל טקסט</label>
-              <div className="grid grid-cols-4 gap-2">
+            <div className="mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+              <label className="block text-white font-medium mb-3 mx-auto max-w-7xl px-6 lg:px-8">גודל טקסט</label>
+              <div className="grid grid-cols-4 gap-2 mx-auto max-w-7xl px-6 lg:px-8">
                 {['small', 'normal', 'large', 'xl'].map((size) => (
                   <button
                     key={size}
@@ -151,9 +151,9 @@ export function AccessibilityButton() {
             </div>
 
             {/* Language Control */}
-            <div className="mb-6">
-              <label className="block text-white font-medium mb-3">שפה</label>
-              <div className="grid grid-cols-2 gap-2">
+            <div className="mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+              <label className="block text-white font-medium mb-3 mx-auto max-w-7xl px-6 lg:px-8">שפה</label>
+              <div className="grid grid-cols-2 gap-2 mx-auto max-w-7xl px-6 lg:px-8">
                 {[
                   { code: 'he', name: 'עברית', flag: '🇮🇱' },
                   { code: 'en', name: 'English', flag: '🇺🇸' },
@@ -167,7 +167,7 @@ export function AccessibilityButton() {
                         : 'bg-cyber-light/20 text-gray-300 hover:bg-cyber-light/30'
                     }`}
                   >
-                    <span className="text-lg">{lang.flag}</span>
+                    <span className="text-lg mx-auto max-w-7xl px-6 lg:px-8">{lang.flag}</span>
                     {lang.name}
                   </button>
                 ))}
@@ -175,8 +175,8 @@ export function AccessibilityButton() {
             </div>
 
             {/* Quick Actions */}
-            <div className="space-y-3">
-              <h4 className="text-white font-medium mb-3">פעולות מהירות</h4>
+            <div className="space-y-3 mx-auto max-w-7xl px-6 lg:px-8">
+              <h4 className="text-white font-medium mb-3 mx-auto max-w-7xl px-6 lg:px-8">פעולות מהירות</h4>
               {accessibilityFeatures.map((feature, index) => (
                 <button
                   key={index}
@@ -188,16 +188,16 @@ export function AccessibilityButton() {
                   }`}
                 >
                   <feature.icon className={`w-5 h-5 ${feature.color}`} />
-                  <span className="text-gray-300">{feature.name}</span>
+                  <span className="text-gray-300 mx-auto max-w-7xl px-6 lg:px-8">{feature.name}</span>
                 </button>
               ))}
             </div>
 
             {/* Accessibility Statement Link */}
-            <div className="mt-6 pt-4 border-t border-gray-700 text-center">
+            <div className="mt-6 pt-4 border-t border-gray-700 text-center mx-auto max-w-7xl px-6 lg:px-8">
               <a
                 href="/accessibility"
-                className="text-neon-blue hover:text-white transition-colors duration-300 text-sm underline"
+                className="text-neon-blue hover:text-white transition-colors duration-300 text-sm underline mx-auto max-w-7xl px-6 lg:px-8"
               >
                 הצהרת נגישות מלאה
               </a>
@@ -211,11 +211,11 @@ export function AccessibilityButton() {
         whileHover={{ scale: 1.1 }}
         whileTap={{ scale: 0.9 }}
         onClick={toggleExpanded}
-        className="w-14 h-14 bg-cyber-dark/80 backdrop-blur-md rounded-full shadow-2xl border-2 border-neon-blue/30 hover:border-neon-blue/50 transition-all duration-300 flex items-center justify-center group"
+        className="w-14 h-14 bg-cyber-dark/80 backdrop-blur-md rounded-full shadow-2xl border-2 border-neon-blue/30 hover:border-neon-blue/50 transition-all duration-300 flex items-center justify-center group mx-auto max-w-7xl px-6 lg:px-8"
         aria-label="הגדרות נגישות"
       >
         <motion.div animate={{ rotate: isExpanded ? 180 : 0 }} transition={{ duration: 0.3 }}>
-          <Settings className="w-6 h-6 text-neon-blue group-hover:text-white transition-colors duration-300" />
+          <Settings className="w-6 h-6 text-neon-blue group-hover:text-white transition-colors duration-300 mx-auto max-w-7xl px-6 lg:px-8" />
         </motion.div>
       </motion.button>
 
@@ -230,7 +230,7 @@ export function AccessibilityButton() {
           repeat: Infinity,
           ease: 'easeInOut',
         }}
-        className="absolute inset-0 w-14 h-14 bg-neon-blue rounded-full -z-10"
+        className="absolute inset-0 w-14 h-14 bg-neon-blue rounded-full -z-10 mx-auto max-w-7xl px-6 lg:px-8"
       />
     </div>
   )

@@ -11,8 +11,7 @@ if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger)
 }
 
-// Counter שמתחיל מיד בטעינת הדף ורץ עד היעד
-// Counter שרץ מ-0 אל היעד כשנכנס לוויופורט, עם תמיכה בעשרוניות/קידומת/סיומת
+// Counter: רץ מ-0 עד היעד כשנכנס ל־viewport
 function Counter({
   to,
   duration = 2.5,
@@ -42,11 +41,8 @@ function Counter({
               ease: 'easeOut',
               onUpdate: (v) => setVal(v),
             })
-            // ניקוי
-            const cleanup = () => controls.stop()
-            // כשהאלמנט יוצא — לא מריצים שוב (triggerOnce)
             observer.disconnect()
-            return cleanup
+            return () => controls.stop()
           }
         })
       },
@@ -87,12 +83,11 @@ export default function HeroSection() {
   }, [])
 
   return (
-   <section
-  ref={heroRef}
-  id="home"
-  className="relative pt-72 md:pt-80 lg:pt-96 pb-2 flex items-start justify-center overflow-hidden bg-gradient-to-br from-cyber-dark via-cyber-dark to-cyber-light pb-0 md:pb-0 lg:pb-0 mb-0 md:mb-0 lg:mb-0"
->
-
+    <section
+      ref={heroRef}
+      id="home"
+      className="relative pt-72 md:pt-80 lg:pt-96 pb-8 flex items-start justify-center overflow-hidden bg-gradient-to-br from-cyber-dark via-cyber-dark to-cyber-light"
+    >
       {/* Animated IoT Grid Background */}
       <div ref={gridRef} className="absolute inset-0 cyber-grid-bg opacity-20" />
 
@@ -117,14 +112,14 @@ export default function HeroSection() {
 
       {/* Main Content */}
       <div className="relative z-10 px-6 max-w-6xl mx-auto w-full" dir="rtl">
-        {/* Headline (ימינה, שלוש שורות) */}
+        {/* Headline */}
         <motion.div
           initial={{ opacity: 0, y: 50 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.2 }}
-          className="mb-4 text-right"
+          className="mb-6 text-right"
         >
-          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-4 leading-tight tracking-tight">
+          <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight">
             <span className="block bg-gradient-to-r from-neon-blue via-neon-purple to-neon-pink bg-clip-text text-transparent mt-2">
               בינה,
             </span>
@@ -137,12 +132,12 @@ export default function HeroSection() {
           </h1>
         </motion.div>
 
-        {/* Paragraph (ימינה) */}
+        {/* Paragraph */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 0.5 }}
-          className="mb-4 text-right"
+          className="mb-8 text-right"
         >
           <p className="text-lg md:text-xl text-gray-300 max-w-3xl ml-auto leading-relaxed">
             איתות חוסכת לעסק זמן וכסף על ידי ניטור והתראה בזיהוי אנומליה בזמן אמת. איתות עוזרת למנוע נזקים
@@ -164,18 +159,18 @@ export default function HeroSection() {
           <a
             href="#app"
             className="cyber-button text-lg px-10 py-5 border-neon-green text-neon-green hover:bg-neon-green hover:text-cyber-dark"
-            aria-label="Whatsapp"
+            aria-label="הורד אפליקציה"
           >
             הורד אפליקציה
           </a>
         </motion.div>
 
-        {/* Stats (עם ספירה עולה) */}
+        {/* Stats */}
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 1, delay: 1.2 }}
-          className="mt-2 grid grid-cols-1 md:grid-cols-3 gap-8"
+          className="mt-10 grid grid-cols-1 md:grid-cols-3 gap-8"
         >
           <div className="holographic-card p-6 text-center">
             <div className="text-3xl font-bold text-neon-blue mb-2">
@@ -187,7 +182,7 @@ export default function HeroSection() {
           <div className="holographic-card p-6 text-center">
             <div className="text-3xl font-bold text-neon-green mb-2">
               <Counter to={24} />
-              <span className="text-gray-300">/7</span>
+              <span className="ml-1 text-gray-300">/7</span>
             </div>
             <div className="text-gray-300">ניטור רציף</div>
           </div>
@@ -220,8 +215,3 @@ export default function HeroSection() {
     </section>
   )
 }
-
-
-
-
-

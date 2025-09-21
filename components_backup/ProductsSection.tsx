@@ -109,29 +109,29 @@ export default function ProductsSection() {
   ]
 
   return (
-<section className="pt-2 pb-6 bg-transparent relative overflow-hidden">
+<section className="pt-2 pb-6 bg-transparent relative overflow-hidden py-24 sm:py-32 mt-0 mb-0 mx-auto max-w-7xl px-6 lg:px-8" dir="rtl">
       {/* Background Elements */}
-      <div className="absolute inset-0 cyber-grid-bg opacity-10" />
+      <div className="absolute inset-0 cyber-grid-bg opacity-10 mx-auto max-w-7xl px-6 lg:px-8" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto relative z-10 max-w-7xl px-6 lg:px-8">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1 }}
-          className="text-center mb-10"
+          className="text-center mb-10 mx-auto max-w-7xl px-6 lg:px-8"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="neon-text">המוצרים שלנו</span>
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+            <span className="neon-text mx-auto max-w-7xl px-6 lg:px-8">המוצרים שלנו</span>
           </h2>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-gray-300 mx-auto leading-relaxed max-w-7xl px-6 lg:px-8">
             פתרונות IoT מתקדמים שמגנים על המוצרים שלך ומספקים תובנות עמוקות
           </p>
         </motion.div>
 
         {/* Products Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-8">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 mb-8 mx-auto max-w-7xl px-6 lg:px-8">
           {products.map((product, index) => (
             <motion.div
               key={index}
@@ -139,48 +139,48 @@ export default function ProductsSection() {
               animate={controls}
               variants={{ visible: { opacity: 1, y: 0 } }}
               transition={{ duration: 0.8, delay: product.delay }}
-              className="group"
+              className="group mx-auto max-w-7xl px-6 lg:px-8"
             >
-              <div className="holographic-card p-8 h-full hover:scale-105 transition-transform duration-500">
+              <div className="holographic-card p-8 h-full hover:scale-105 transition-transform duration-500 mx-auto max-w-7xl px-6 lg:px-8">
                 {/* Product Header */}
-                <div className="flex items-start gap-6 mb-8">
+                <div className="flex items-start gap-6 mb-8 mx-auto max-w-7xl px-6 lg:px-8">
                   <div
                     className={`w-20 h-20 ${product.bgColor} rounded-2xl flex items-center justify-center group-hover:scale-110 transition-transform duration-300`}
                   >
                     <product.icon className={`w-10 h-10 ${product.color}`} />
                   </div>
 
-                  <div className="flex-1">
+                  <div className="flex-1 mx-auto max-w-7xl px-6 lg:px-8">
                     <h3 className={`text-2xl font-bold mb-3 ${product.color}`}>{product.title}</h3>
-                    <p className="text-gray-300 leading-relaxed">{product.description}</p>
+                    <p className="text-gray-300 leading-relaxed mx-auto max-w-7xl px-6 lg:px-8">{product.description}</p>
                   </div>
                 </div>
 
                 {/* Features List */}
-                <div className="mb-8">
-                  <h4 className="text-lg font-semibold text-white mb-4">תכונות עיקריות:</h4>
-                  <ul className="space-y-3">
+                <div className="mb-8 mx-auto max-w-7xl px-6 lg:px-8">
+                  <h4 className="text-lg font-semibold text-white mb-4 mx-auto max-w-7xl px-6 lg:px-8">תכונות עיקריות:</h4>
+                  <ul className="space-y-3 mx-auto max-w-7xl px-6 lg:px-8">
                     {product.features.map((feature, featureIndex) => (
-                      <li key={featureIndex} className="flex items-start gap-3 text-gray-300">
+                      <li key={featureIndex} className="flex items-start gap-3 text-gray-300 mx-auto max-w-7xl px-6 lg:px-8">
                         <div
                           className={`w-2 h-2 rounded-full mt-2 flex-shrink-0 ${product.bgColor.replace('/20', '')}`}
                         />
-                        <span className="text-sm leading-relaxed">{feature}</span>
+                        <span className="text-sm leading-relaxed mx-auto max-w-7xl px-6 lg:px-8">{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
                 {/* Technical Specifications */}
-                <div className="bg-cyber-dark/50 rounded-xl p-6 border border-current/20">
-                  <h4 className="text-lg font-semibold text-white mb-4">מפרט טכני:</h4>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div className="bg-cyber-dark/50 rounded-xl p-6 border border-current/20 mx-auto max-w-7xl px-6 lg:px-8">
+                  <h4 className="text-lg font-semibold text-white mb-4 mx-auto max-w-7xl px-6 lg:px-8">מפרט טכני:</h4>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mx-auto max-w-7xl px-6 lg:px-8">
                     {Object.entries(product.specs).map(([key, value], specIndex) => (
                       <div
                         key={specIndex}
-                        className="flex justify-between items-center py-2 border-b border-gray-700/30"
+                        className="flex justify-between items-center py-2 border-b border-gray-700/30 mx-auto max-w-7xl px-6 lg:px-8"
                       >
-                        <span className="text-gray-400 text-sm">{key}:</span>
+                        <span className="text-gray-400 text-sm mx-auto max-w-7xl px-6 lg:px-8">{key}:</span>
                         <span className={`text-sm font-medium ${product.color}`}>{value}</span>
                       </div>
                     ))}
@@ -188,7 +188,7 @@ export default function ProductsSection() {
                 </div>
 
                 {/* CTA Button */}
-                <div className="mt-2 text-center">
+                <div className="mt-2 text-center mx-auto max-w-7xl px-6 lg:px-8">
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -208,12 +208,12 @@ export default function ProductsSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, scale: 1 } }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="text-center"
+          className="text-center mx-auto max-w-7xl px-6 lg:px-8"
         >
-          <h3 className="text-3xl font-bold mb-8 text-neon-blue">אינטגרציה ללא תלות בתשתית קיימת</h3>
+          <h3 className="text-3xl font-bold mb-8 text-neon-blue mx-auto max-w-7xl px-6 lg:px-8">אינטגרציה ללא תלות בתשתית קיימת</h3>
 
-          <div className="bg-cyber-light/10 rounded-2xl border border-neon-blue/30 p-8 max-w-4xl mx-auto">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8">
+          <div className="bg-cyber-light/10 rounded-2xl border border-neon-blue/30 p-8 mx-auto max-w-7xl px-6 lg:px-8">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-8 mx-auto max-w-7xl px-6 lg:px-8">
               {[
                 { icon: Wifi, label: 'חיבוריות', color: 'text-neon-green' },
                 { icon: Shield, label: 'אבטחה', color: 'text-neon-blue' },
@@ -226,7 +226,7 @@ export default function ProductsSection() {
                   animate={controls}
                   variants={{ visible: { opacity: 1, y: 0 } }}
                   transition={{ duration: 0.6, delay: 1 + index * 0.1 }}
-                  className="text-center group"
+                  className="text-center group mx-auto max-w-7xl px-6 lg:px-8"
                 >
                   <div
                     className={`w-16 h-16 bg-cyber-dark/50 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform duration-300 border border-current/30`}
@@ -238,7 +238,7 @@ export default function ProductsSection() {
               ))}
             </div>
 
-            <p className="text-gray-300 text-lg leading-relaxed">
+            <p className="text-gray-300 text-lg leading-relaxed mx-auto max-w-7xl px-6 lg:px-8">
               כל המוצרים שלנו עובדים יחד כמערכת אחת מאוחדת,
               <br />
               מספקים פתרון מלא לניטור והגנה על המוצרים שלך

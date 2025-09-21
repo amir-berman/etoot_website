@@ -10,18 +10,22 @@ import { Activity, Plug, BellRing, Smartphone } from 'lucide-react'
 export default function AboutSection() {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.1 })
   const controls = useAnimation()
-  useEffect(() => { if (inView) controls.start('visible') }, [inView, controls])
+  useEffect(() => {
+    if (inView) controls.start('visible')
+  }, [inView, controls])
 
   return (
     <section
       id="about"
-      className="relative bg-gradient-to-b from-cyber-dark to-cyber-light overflow-hidden pt-2 pb-6 pt-2 md:pt-2 mt-0 md:mt-0"
+      className="relative bg-gradient-to-b from-cyber-dark to-cyber-light overflow-hidden pt-2 pb-6"
     >
+      {/* Grid background */}
       <div className="absolute inset-0 cyber-grid-bg opacity-10" />
 
       <div className="container mx-auto px-6 relative z-10">
         <EcosystemBridge />
-        {/* Title above the two columns */}
+
+        {/* Title */}
         <motion.h2
           ref={ref}
           initial={{ opacity: 0, y: 20 }}
@@ -36,9 +40,9 @@ export default function AboutSection() {
           </span>
         </motion.h2>
 
-        {/* Keep grid LTR so first column is left; control RTL per card */}
+        {/* Two columns */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start" dir="ltr">
-          {/* LEFT: Logo + text card — centered and slightly raised */}
+          {/* LEFT CARD */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={controls}
@@ -55,7 +59,7 @@ export default function AboutSection() {
               <div className="mb-4 flex justify-center">
                 <Image
                   src="/logo.png"
-                  alt="איתות — לוגו"
+                  alt="לוגו איתות"
                   width={260}
                   height={72}
                   priority
@@ -63,11 +67,11 @@ export default function AboutSection() {
                 />
               </div>
 
-              <div className="text-[#008AFC] text-[18px] font-semibold mb-6 text-center">
+              <div className="text-[#008AFC] text-[18px] font-semibold mb-6">
                 ניטור טמפרטורה
               </div>
 
-              <p className="text-gray-300 text-[14px] leading-relaxed text-center">
+              <p className="text-gray-300 text-[14px] leading-relaxed">
                 פתרון ה-IoT שלנו מאפשר לך לנטר בקלות את הטמפרטורה ולשמור על תנאים אופטימליים לעסק שלך.
                 עם הנתב המאובטח שלנו, חיישנים אמינים ואפליקציית ניהול מותאמת, תוכלו להבטיח את
                 הפעילות היום-יומית.
@@ -75,7 +79,7 @@ export default function AboutSection() {
             </div>
           </motion.div>
 
-          {/* RIGHT: 4 cubes — fully right-aligned (icon on the right, text right) */}
+          {/* RIGHT CARDS */}
           <motion.div
             initial={{ opacity: 0, y: 40 }}
             animate={controls}
@@ -124,6 +128,15 @@ export default function AboutSection() {
                     </div>
                   </div>
                 </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  )
+}
+v>
               ))}
             </div>
           </motion.div>

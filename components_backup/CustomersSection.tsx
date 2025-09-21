@@ -85,23 +85,23 @@ export default function CustomersSection() {
   }
 
   return (
-    <section className="py-20 bg-gradient-to-b from-cyber-dark to-cyber-light relative overflow-hidden">
+    <section className="bg-gradient-to-b from-cyber-dark to-cyber-light relative overflow-hidden py-24 sm:py-32 mt-0 mb-0 mx-auto max-w-7xl px-6 lg:px-8" dir="rtl">
       {/* Background Elements */}
-      <div className="absolute inset-0 cyber-grid-bg opacity-10" />
+      <div className="absolute inset-0 cyber-grid-bg opacity-10 mx-auto max-w-7xl px-6 lg:px-8" />
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto relative z-10 max-w-7xl px-6 lg:px-8">
         <motion.div
           ref={ref}
           initial={{ opacity: 0, y: 50 }}
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1 }}
-          className="text-center mb-4"
+          className="text-center mb-4 mx-auto max-w-7xl px-6 lg:px-8"
         >
-          <h2 className="text-4xl md:text-6xl font-bold mb-6">
-            <span className="neon-text">הלקוחות שלנו</span>
+          <h2 className="text-4xl md:text-6xl font-bold mb-6 mx-auto max-w-7xl px-6 lg:px-8">
+            <span className="neon-text mx-auto max-w-7xl px-6 lg:px-8">הלקוחות שלנו</span>
           </h2>
-          <p className="text-xl md:text-2xl text-gray-300 max-w-4xl mx-auto leading-relaxed">
+          <p className="text-xl md:text-2xl text-gray-300 mx-auto leading-relaxed max-w-7xl px-6 lg:px-8">
             חברות מובילות בישראל ובעולם בוחרות ב-Etoot לפתרונות IoT מתקדמים
           </p>
         </motion.div>
@@ -112,13 +112,13 @@ export default function CustomersSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1, delay: 0.3 }}
-          className="mb-4"
+          className="mb-4 mx-auto max-w-7xl px-6 lg:px-8"
         >
-          <h3 className="text-2xl font-bold text-center mb-4 text-neon-blue">
+          <h3 className="text-2xl font-bold text-center mb-4 text-neon-blue mx-auto max-w-7xl px-6 lg:px-8">
             חברות שסומכות עלינו
           </h3>
 
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mx-auto max-w-7xl px-6 lg:px-8">
             {clients.map((client, index) => (
               <motion.div
                 key={index}
@@ -126,14 +126,14 @@ export default function CustomersSection() {
                 animate={controls}
                 variants={{ visible: { opacity: 1, scale: 1 } }}
                 transition={{ duration: 0.6, delay: 0.5 + index * 0.1 }}
-                className="text-center group"
+                className="text-center group mx-auto max-w-7xl px-6 lg:px-8"
               >
-                <div className="holographic-card p-6 hover:scale-110 transition-transform duration-300">
-                  <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">
+                <div className="holographic-card p-6 hover:scale-110 transition-transform duration-300 mx-auto max-w-7xl px-6 lg:px-8">
+                  <div className="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300 mx-auto max-w-7xl px-6 lg:px-8">
                     {client.logo}
                   </div>
-                  <h4 className="text-lg font-bold text-white mb-2">{client.name}</h4>
-                  <p className="text-sm text-neon-blue">{client.industry}</p>
+                  <h4 className="text-lg font-bold text-white mb-2 mx-auto max-w-7xl px-6 lg:px-8">{client.name}</h4>
+                  <p className="text-sm text-neon-blue mx-auto max-w-7xl px-6 lg:px-8">{client.industry}</p>
                 </div>
               </motion.div>
             ))}
@@ -146,58 +146,58 @@ export default function CustomersSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1, delay: 0.8 }}
-          className="max-w-4xl mx-auto"
+          className="mx-auto max-w-7xl px-6 lg:px-8"
         >
-          <h3 className="text-2xl font-bold text-center mb-4 text-neon-purple">
+          <h3 className="text-2xl font-bold text-center mb-4 text-neon-purple mx-auto max-w-7xl px-6 lg:px-8">
             מה הלקוחות אומרים
           </h3>
 
-          <div className="relative">
+          <div className="relative mx-auto max-w-7xl px-6 lg:px-8">
             <motion.div
               key={currentTestimonial}
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.5 }}
-              className="holographic-card p-12 text-center relative"
+              className="holographic-card p-12 text-center relative mx-auto max-w-7xl px-6 lg:px-8"
             >
-              <div className="absolute top-6 left-6 text-neon-blue/30">
-                <Quote className="w-12 h-12" />
+              <div className="absolute top-6 left-6 text-neon-blue/30 mx-auto max-w-7xl px-6 lg:px-8">
+                <Quote className="w-12 h-12 mx-auto max-w-7xl px-6 lg:px-8" />
               </div>
 
-              <div className="flex justify-center gap-1 mb-6">
+              <div className="flex justify-center gap-1 mb-6 mx-auto max-w-7xl px-6 lg:px-8">
                 {[...Array(testimonials[currentTestimonial].rating)].map((_, index) => (
-                  <Star key={index} className="w-6 h-6 fill-neon-yellow text-neon-yellow" />
+                  <Star key={index} className="w-6 h-6 fill-neon-yellow text-neon-yellow mx-auto max-w-7xl px-6 lg:px-8" />
                 ))}
               </div>
 
-              <blockquote className="text-xl md:text-2xl text-gray-200 mb-4 leading-relaxed">
+              <blockquote className="text-xl md:text-2xl text-gray-200 mb-4 leading-relaxed mx-auto max-w-7xl px-6 lg:px-8">
                 "{testimonials[currentTestimonial].content}"
               </blockquote>
 
-              <div className="text-center">
-                <div className="text-lg font-bold text-white mb-1">
+              <div className="text-center mx-auto max-w-7xl px-6 lg:px-8">
+                <div className="text-lg font-bold text-white mb-1 mx-auto max-w-7xl px-6 lg:px-8">
                   {testimonials[currentTestimonial].name}
                 </div>
-                <div className="text-neon-blue">{testimonials[currentTestimonial].company}</div>
+                <div className="text-neon-blue mx-auto max-w-7xl px-6 lg:px-8">{testimonials[currentTestimonial].company}</div>
               </div>
             </motion.div>
 
             <button
               onClick={prevTestimonial}
-              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-cyber-dark/80 rounded-full border border-neon-blue/30 text-neon-blue hover:bg-neon-blue hover:text-cyber-dark transition-all duration-300 flex items-center justify-center"
+              className="absolute left-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-cyber-dark/80 rounded-full border border-neon-blue/30 text-neon-blue hover:bg-neon-blue hover:text-cyber-dark transition-all duration-300 flex items-center justify-center mx-auto max-w-7xl px-6 lg:px-8"
             >
-              <ChevronLeft className="w-6 h-6" />
+              <ChevronLeft className="w-6 h-6 mx-auto max-w-7xl px-6 lg:px-8" />
             </button>
 
             <button
               onClick={nextTestimonial}
-              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-cyבר-dark/80 rounded-full border border-neon-blue/30 text-neon-blue hover:bg-neon-blue hover:text-cyבר-dark transition-all duration-300 flex items-center justify-center"
+              className="absolute right-4 top-1/2 -translate-y-1/2 w-12 h-12 bg-cyבר-dark/80 rounded-full border border-neon-blue/30 text-neon-blue hover:bg-neon-blue hover:text-cyבר-dark transition-all duration-300 flex items-center justify-center mx-auto max-w-7xl px-6 lg:px-8"
             >
-              <ChevronRight className="w-6 h-6" />
+              <ChevronRight className="w-6 h-6 mx-auto max-w-7xl px-6 lg:px-8" />
             </button>
 
-            <div className="flex justify-center gap-2 mt-2">
+            <div className="flex justify-center gap-2 mt-2 mx-auto max-w-7xl px-6 lg:px-8">
               {testimonials.map((_, index) => (
                 <button
                   key={index}
@@ -218,7 +218,7 @@ export default function CustomersSection() {
           animate={controls}
           variants={{ visible: { opacity: 1, y: 0 } }}
           transition={{ duration: 1, delay: 1.2 }}
-          className="mt-2 grid grid-cols-1 md:grid-cols-4 gap-8"
+          className="mt-2 grid grid-cols-1 md:grid-cols-4 gap-8 mx-auto max-w-7xl px-6 lg:px-8"
         >
           {[
             { number: '500+', label: 'לקוחות מרוצים', color: 'text-neon-green' },
@@ -232,12 +232,12 @@ export default function CustomersSection() {
               animate={controls}
               variants={{ visible: { opacity: 1, scale: 1 } }}
               transition={{ duration: 0.6, delay: 1.4 + index * 0.1 }}
-              className="text-center"
+              className="text-center mx-auto max-w-7xl px-6 lg:px-8"
             >
               <div className={`text-4xl md:text-5xl font-bold mb-2 ${metric.color}`}>
                 {metric.number}
               </div>
-              <div className="text-gray-300 text-lg">{metric.label}</div>
+              <div className="text-gray-300 text-lg mx-auto max-w-7xl px-6 lg:px-8">{metric.label}</div>
             </motion.div>
           ))}
         </motion.div>
